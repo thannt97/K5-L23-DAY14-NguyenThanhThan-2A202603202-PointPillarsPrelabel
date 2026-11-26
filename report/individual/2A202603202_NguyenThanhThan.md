@@ -43,14 +43,14 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_2A202603202/frames_B.txt --co
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| 42 | 32 | 7 | 48.1 |
+| 44 | 32 | 7 | 48.7 |
 
-(12 frame, trong 50 m: GT 227 hộp, dự đoán 237, khớp 195.)
+(12 frame, trong 50 m: GT 225 hộp, dự đoán 237, khớp 193.)
 
-- Loại box tốn công sửa nhất ở tập B: **vật bị sót (thêm)**. 32 hộp phải thêm chiếm 32.0/48.1 chi phí (~67%), trong đó Car 10, Pedestrian 7, Bus 6, Cyclist 6, Truck 3. Riêng 9 hộp Bus/Truck là lỗi hệ thống vì model KITTI không có hai lớp này. Hộp thừa (42 xóa, chủ yếu Car 26 và Cyclist 14) nhiều về số lượng nhưng chỉ tốn 12.6. Frame tốn nhất là s05f26 (6.5), s05f44 (5.8) và s04f03 (5.6).
+- Loại box tốn công sửa nhất ở tập B: **vật bị sót (thêm)**. 32 hộp phải thêm chiếm 32.0/48.7 chi phí (~66%), trong đó Car 9, Pedestrian 7, Bus 6, Cyclist 6, Truck 4. Riêng 10 hộp Bus/Truck là lỗi hệ thống vì model KITTI không có hai lớp này. Hộp thừa (44 xóa, chủ yếu Car 26 và Cyclist 16) nhiều về số lượng nhưng chỉ tốn 13.2. Frame tốn nhất là s05f26 (6.5), s05f44 (5.8) và s04f03 (5.6).
 
 ## 5. Giới hạn
 
 - **Chỉ tune trên 3 frame tập A.** Leave-one-out cho thấy cấu hình tốt nhất dao động giữa `score_thr` 0.4 và 0.5. Tập B có tỉ lệ thêm/xóa khác tập A (thêm 32 so với 7), nên `0.4` chưa chắc là tối ưu cho tập B.
-- **Model học trên KITTI** (LiDAR 64 tia, chỉ phía trước, 3 lớp Car/Pedestrian/Cyclist). Nó không thể dự đoán Bus/Truck (9 hộp phải thêm tay ở tập B) và bỏ sót nhiều Pedestrian (7 hộp phải thêm). Một ngưỡng `score_thr` chung cũng không cân bằng được giữa các lớp; ngưỡng theo lớp (`thr_ped`, `thr_cyc`) có thể giúp nhưng chưa được thử.
+- **Model học trên KITTI** (LiDAR 64 tia, chỉ phía trước, 3 lớp Car/Pedestrian/Cyclist). Nó không thể dự đoán Bus/Truck (10 hộp phải thêm tay ở tập B) và bỏ sót nhiều Pedestrian (7 hộp phải thêm). Một ngưỡng `score_thr` chung cũng không cân bằng được giữa các lớp; ngưỡng theo lớp (`thr_ped`, `thr_cyc`) có thể giúp nhưng chưa được thử.
 - **Chi phí là công thức** `0.3·xóa + 1.0·thêm + 0.5·sửa` với ngưỡng ghép BEV IoU ≥ 0.3, chưa phải thời gian sửa thật trên CVAT. Nhãn tham chiếu cũng do chính tôi sửa, nên sai sót hoặc bỏ qua của tôi (ví dụ chấp nhận hộp gần đúng) làm số "sửa" thấp hơn thực tế.

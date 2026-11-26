@@ -7,14 +7,14 @@
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
-- Tham số tôi nghĩ giảm công sửa nhiều nhất: ...
-- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): ...
+- Tham số tôi nghĩ giảm công sửa nhiều nhất: score_thr
+- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?):  Ở frame s01f34 tôi phải xóa nhiều box Car, và các box này thường có `score` thấp. Tăng `score_thr` sẽ lọc bớt các box thừa đó.
 
 ## 2. Tập A: sửa tay và tune
 
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
-| Gốc | | | | |
+| Gốc | 64 | 3 | 5 | 24.7 |
 | `best_config.json` | | | | |
 
 - Tham số đã đổi trong `best_config.json`: ...
